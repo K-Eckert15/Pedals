@@ -1,0 +1,283 @@
+
+**** 11/30/26 19:51:48 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Trem_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Trem_TD.sim ] 
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "Trem_TD.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\SPB_Data\cdssetup\OrCAD_PSpice\25.1.0\PSpice.ini file:
+.lib "nom.lib" 
+
+*Analysis directives: 
+.TRAN  0 20.2 19 1m 
+.STEP PARAM Amplitude LIST 1 
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC1.net" 
+
+
+
+**** INCLUDING SCHEMATIC1.net ****
+* source TREMOLO_CIRCUIT
+X_U1A         N00187 LFO_OUT VCC VSS N00201 TL062/301/TI
+V_V1         VCC 0 10
+V_V2         VSS 0 -10
+R_R1         N00201 LFO_OUT  200k TC=0,0 
+R_R2         N00187 N00201  10k TC=0,0 
+R_R3         0 N00187  10k TC=0,0 
+C_C1         0 LFO_OUT  1u  TC=0,0 
+Q_Q1         N00675 VB VE Q2N2222A/ZTX 
+R_R4         VSS VE  1k TC=0,0 
+R_R5         N00675 VAUDIO  5k TC=0,0 
+V_V3         VAUDIO 0  AC 1
++SIN 0 {Amplitude} 1k 0 0 0
+R_R6         VSS VB  1.5k TC=0,0 
+R_R7         VB LFO_AMP  4.882k TC=0,0 
+X_U1B         N02219 N02134 VCC VSS LFO_AMP TL062/301/TI
+R_R8         N02134 LFO_AMP  700 TC=0,0 
+R_R9         N02134 LFO_BUFF  4k TC=0,0 
+X_U2B         LFO_OUT LFO_BUFF VCC VSS LFO_BUFF TL062/301/TI
+X_U3B         N00675 TREM_BUFFER VCC VSS TREM_BUFFER TL062/301/TI
+C_C2         VOUT TREM_BUFFER  47n  TC=0,0 
+R_R10         0 VOUT  100k TC=0,0 
+R_R11         N02219 VSS  9k TC=0,0 
+R_R12         N02219 0  220 TC=0,0 
+.PARAM  amplitude=1
+
+**** RESUMING Trem_TD.cir ****
+.END
+
+**** 11/30/26 19:51:48 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Trem_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Trem_TD.sim ] 
+
+
+ ****     Diode MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1A.DX        X_U1B.DX        X_U2B.DX        X_U3B.DX        
+          IS  800.000000E-18  800.000000E-18  800.000000E-18  800.000000E-18 
+
+
+**** 11/30/26 19:51:48 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Trem_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Trem_TD.sim ] 
+
+
+ ****     BJT MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               Q2N2222A/ZTX    
+               NPN             
+       LEVEL    1            
+          IS   30.611000E-15 
+          BF  220            
+          NF    1.00124      
+         VAF  104            
+         IKF     .52         
+         ISE    7.500000E-15 
+          NE    1.41         
+          BR    4            
+          NR    1.005        
+         VAR   28            
+         IKR     .24         
+         ISC   10.652500E-12 
+          NC    1.3728       
+         ISS    0            
+          RB     .13         
+          RE     .22         
+          RC     .12         
+         CJE   27.010000E-12 
+         VJE     .75         
+         CJC    9.120000E-12 
+         VJC     .4089       
+         MJC     .3508       
+        XCJC    1            
+         CJS    0            
+         VJS     .75         
+          TF  325.000000E-12 
+          TR  100.000000E-09 
+          KF    0            
+          AF    1            
+          CN    2.42         
+           D     .87         
+
+
+**** 11/30/26 19:51:48 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Trem_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Trem_TD.sim ] 
+
+
+ ****     Junction FET MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1A.JX        X_U1B.JX        X_U2B.JX        X_U3B.JX        
+               PJF             PJF             PJF             PJF             
+         VTO   -1              -1              -1              -1            
+        BETA  100.500000E-06  100.500000E-06  100.500000E-06  100.500000E-06 
+          IS   15.000000E-12   15.000000E-12   15.000000E-12   15.000000E-12 
+
+
+**** 11/30/26 19:51:48 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Trem_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Trem_TD.sim ] 
+
+
+ ****     INITIAL TRANSIENT SOLUTION       TEMPERATURE =   27.000 DEG C
+
+ ****     CURRENT STEP                     PARAM AMPLITUDE =    1     
+
+
+******************************************************************************
+
+
+
+ NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE
+
+
+(   VB)   -7.7256  (   VE)   -8.3663  (  VCC)   10.0000  (  VSS)  -10.0000      
+
+( VOUT)    0.0000  (N00187) 23.92E-06 (N00201) 48.26E-06 (N00675)   -8.1246     
+
+(N02134)    -.2386 (N02219)    -.2386 (VAUDIO)    0.0000 (LFO_AMP)    -.2804    
+
+(LFO_OUT) 31.54E-06                   (X_U1A.6)-77.39E-09                       
+
+(X_U1A.7) 48.76E-06                   (X_U1A.8) 48.76E-06                       
+
+(X_U1A.9)    0.0000                   (X_U1B.6)-480.5E-06                       
+
+(X_U1B.7)     .0127                   (X_U1B.8)     .0127                       
+
+(X_U1B.9)    0.0000                   (X_U2B.6)-37.56E-06                       
+
+(X_U2B.7)     .0120                   (X_U2B.8)     .0120                       
+
+(X_U2B.9)    0.0000                   (X_U3B.6)     .0128                       
+
+(X_U3B.7)   -8.1233                   (X_U3B.8)   -8.1233                       
+
+(X_U3B.9)    0.0000                   (LFO_BUFF) 35.52E-06                      
+
+(X_U1A.10)    -.4883                  (X_U1A.11)   -9.7208                      
+
+(X_U1A.12)   -9.7208                  (X_U1A.53)    7.8000                      
+
+(X_U1A.54)   -7.8000                  (X_U1A.90) 2.517E-06                      
+
+(X_U1A.91)   15.0000                  (X_U1A.92)  -15.0000                      
+
+(X_U1A.99)    0.0000                  (X_U1B.10)    -.7266                      
+
+(X_U1B.11)   -9.7205                  (X_U1B.12)   -9.7205                      
+
+(X_U1B.53)    7.8000                  (X_U1B.54)   -7.8000                      
+
+(X_U1B.90)    1.4654                  (X_U1B.91)   15.0000                      
+
+(X_U1B.92)  -15.0000                  (X_U1B.99)    0.0000                      
+
+(X_U2B.10)    -.4883                  (X_U2B.11)   -9.7208                      
+
+(X_U2B.12)   -9.7208                  (X_U2B.53)    7.8000                      
+
+(X_U2B.54)   -7.8000                  (X_U2B.90)     .0597                      
+
+(X_U2B.91)   15.0000                  (X_U2B.92)  -15.0000                      
+
+(X_U2B.99)    0.0000                  (X_U3B.10)   -8.6020                      
+
+(X_U3B.11)   -9.7103                  (X_U3B.12)   -9.7088                      
+
+(X_U3B.53)    7.8000                  (X_U3B.54)   -7.8000                      
+
+(X_U3B.90)-200.6E-09                  (X_U3B.91)   15.0000                      
+
+(X_U3B.92)  -15.0000                  (X_U3B.99)    0.0000                      
+
+(TREM_BUFFER)   -8.1233               
+
+
+
+
+    VOLTAGE SOURCE CURRENTS
+    NAME         CURRENT
+
+    V_V1        -7.433E-04
+    V_V2         4.981E-03
+    V_V3        -1.625E-03
+    X_U1A.VB    -7.739E-13
+    X_U1A.VC     9.008E-12
+    X_U1A.VE     9.008E-12
+    X_U1A.VLIM   2.517E-09
+    X_U1A.VLP   -1.732E-11
+    X_U1A.VLN   -1.732E-11
+    X_U1B.VB    -4.805E-09
+    X_U1B.VC     9.332E-12
+    X_U1B.VE     8.684E-12
+    X_U1B.VLIM   1.465E-03
+    X_U1B.VLP   -1.563E-11
+    X_U1B.VLN   -1.901E-11
+    X_U2B.VB    -3.756E-10
+    X_U2B.VC     9.008E-12
+    X_U2B.VE     9.008E-12
+    X_U2B.VLIM   5.967E-05
+    X_U2B.VLP   -1.725E-11
+    X_U2B.VLN   -1.739E-11
+    X_U3B.VB     1.278E-07
+    X_U3B.VC     1.839E-11
+    X_U3B.VE    -2.146E-10
+    X_U3B.VLIM  -2.006E-10
+    X_U3B.VLP   -1.732E-11
+    X_U3B.VLN   -1.732E-11
+
+    TOTAL POWER DISSIPATION   5.72E-02  WATTS
+
+
+
+          JOB CONCLUDED
+
+**** 11/30/26 19:51:48 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Trem_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Trem_TD.sim ] 
+
+
+ ****     JOB STATISTICS SUMMARY
+
+ ****     CURRENT STEP                     PARAM AMPLITUDE =    1     
+
+
+******************************************************************************
+
+
+
+  Total job time (using Solver 1)   =        9.13
+

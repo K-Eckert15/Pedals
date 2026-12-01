@@ -1,0 +1,204 @@
+
+**** 11/30/26 18:20:20 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Input_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Input_TD.sim 
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "Input_TD.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\SPB_Data\cdssetup\OrCAD_PSpice\25.1.0\PSpice.ini file:
+.lib "nom.lib" 
+
+*Analysis directives: 
+.TRAN  0 20.003 20 3u 
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC1.net" 
+
+
+
+**** INCLUDING SCHEMATIC1.net ****
+* source TREMOLO_CIRCUIT
+X_U1A         N00187 LFO_OUT VCC VSS N00201 TL062/301/TI
+V_V1         VCC 0 10
+V_V2         VSS 0 -10
+R_R1         N00201 LFO_OUT  300k TC=0,0 
+R_R2         N00187 N00201  10k TC=0,0 
+R_R3         0 N00187  10k TC=0,0 
+C_C1         0 LFO_OUT  1u  TC=0,0 
+Q_Q1         N00675 LFO_OUT N00631 Q2N2222A/ZTX 
+R_R4         0 N00631  1k TC=0,0 
+R_R5         N00675 N00722  5k TC=0,0 
+V_V3         N00722 0  AC 1
++SIN 0 1 1k 0 0 0
+
+**** RESUMING Input_TD.cir ****
+.END
+
+**** 11/30/26 18:20:20 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Input_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Input_TD.sim 
+
+
+ ****     Diode MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1A.DX        
+          IS  800.000000E-18 
+
+
+**** 11/30/26 18:20:20 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Input_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Input_TD.sim 
+
+
+ ****     BJT MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               Q2N2222A/ZTX    
+               NPN             
+       LEVEL    1            
+          IS   30.611000E-15 
+          BF  220            
+          NF    1.00124      
+         VAF  104            
+         IKF     .52         
+         ISE    7.500000E-15 
+          NE    1.41         
+          BR    4            
+          NR    1.005        
+         VAR   28            
+         IKR     .24         
+         ISC   10.652500E-12 
+          NC    1.3728       
+         ISS    0            
+          RB     .13         
+          RE     .22         
+          RC     .12         
+         CJE   27.010000E-12 
+         VJE     .75         
+         CJC    9.120000E-12 
+         VJC     .4089       
+         MJC     .3508       
+        XCJC    1            
+         CJS    0            
+         VJS     .75         
+          TF  325.000000E-12 
+          TR  100.000000E-09 
+          KF    0            
+          AF    1            
+          CN    2.42         
+           D     .87         
+
+
+**** 11/30/26 18:20:20 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Input_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Input_TD.sim 
+
+
+ ****     Junction FET MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1A.JX        
+               PJF             
+         VTO   -1            
+        BETA  100.500000E-06 
+          IS   15.000000E-12 
+
+
+**** 11/30/26 18:20:20 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Input_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Input_TD.sim 
+
+
+ ****     INITIAL TRANSIENT SOLUTION       TEMPERATURE =   27.000 DEG C
+
+
+******************************************************************************
+
+
+
+ NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE
+
+
+(  VCC)   10.0000  (  VSS)  -10.0000  (N00187)    4.2228 (N00201)    8.4456     
+
+(N00631)     .0185 (N00675)     .0391 (N00722)    0.0000 (LFO_OUT)     .5565    
+
+(X_U1A.6)   -5.2432                   (X_U1A.7)    8.5464                       
+
+(X_U1A.8)    8.5464                   (X_U1A.9)    0.0000                       
+
+(X_U1A.10)     .2788                  (X_U1A.11)   -9.4438                      
+
+(X_U1A.12)  -10.0000                  (X_U1A.53)    7.8000                      
+
+(X_U1A.54)   -7.8000                  (X_U1A.90)     .5041                      
+
+(X_U1A.91)   15.0000                  (X_U1A.92)  -15.0000                      
+
+(X_U1A.99)    0.0000                  
+
+
+
+
+    VOLTAGE SOURCE CURRENTS
+    NAME         CURRENT
+
+    V_V1        -1.303E-04
+    V_V2         1.858E-04
+    V_V3         7.814E-06
+    X_U1A.VB    -5.243E-05
+    X_U1A.VC    -5.549E-05
+    X_U1A.VE     1.625E-11
+    X_U1A.VLIM   5.041E-04
+    X_U1A.VLP   -1.450E-11
+    X_U1A.VLN   -1.550E-11
+
+    TOTAL POWER DISSIPATION   3.28E-03  WATTS
+
+
+
+          JOB CONCLUDED
+
+**** 11/30/26 18:20:20 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Input_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Input_TD.sim 
+
+
+ ****     JOB STATISTICS SUMMARY
+
+
+******************************************************************************
+
+
+
+  Total job time (using Solver 1)   =       32.23
+

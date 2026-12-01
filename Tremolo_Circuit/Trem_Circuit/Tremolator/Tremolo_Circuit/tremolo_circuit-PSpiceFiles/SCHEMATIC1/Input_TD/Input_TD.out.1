@@ -1,0 +1,202 @@
+
+**** 11/30/26 18:19:39 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Input_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Input_TD.sim 
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "Input_TD.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\SPB_Data\cdssetup\OrCAD_PSpice\25.1.0\PSpice.ini file:
+.lib "nom.lib" 
+
+*Analysis directives: 
+.TRAN  0 2.003 20 3u 
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC1.net" 
+
+
+
+**** INCLUDING SCHEMATIC1.net ****
+* source TREMOLO_CIRCUIT
+X_U1A         N00187 LFO_OUT VCC VSS N00201 TL062/301/TI
+V_V1         VCC 0 10
+V_V2         VSS 0 -10
+R_R1         N00201 LFO_OUT  300k TC=0,0 
+R_R2         N00187 N00201  10k TC=0,0 
+R_R3         0 N00187  10k TC=0,0 
+C_C1         0 LFO_OUT  1u  TC=0,0 
+Q_Q1         N00675 LFO_OUT N00631 Q2N2222A/ZTX 
+R_R4         0 N00631  1k TC=0,0 
+R_R5         N00675 N00722  5k TC=0,0 
+V_V3         N00722 0  AC 1
++SIN 0 1 1k 0 0 0
+
+**** RESUMING Input_TD.cir ****
+.END
+
+**** 11/30/26 18:19:39 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Input_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Input_TD.sim 
+
+
+ ****     Diode MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1A.DX        
+          IS  800.000000E-18 
+
+
+**** 11/30/26 18:19:39 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Input_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Input_TD.sim 
+
+
+ ****     BJT MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               Q2N2222A/ZTX    
+               NPN             
+       LEVEL    1            
+          IS   30.611000E-15 
+          BF  220            
+          NF    1.00124      
+         VAF  104            
+         IKF     .52         
+         ISE    7.500000E-15 
+          NE    1.41         
+          BR    4            
+          NR    1.005        
+         VAR   28            
+         IKR     .24         
+         ISC   10.652500E-12 
+          NC    1.3728       
+         ISS    0            
+          RB     .13         
+          RE     .22         
+          RC     .12         
+         CJE   27.010000E-12 
+         VJE     .75         
+         CJC    9.120000E-12 
+         VJC     .4089       
+         MJC     .3508       
+        XCJC    1            
+         CJS    0            
+         VJS     .75         
+          TF  325.000000E-12 
+          TR  100.000000E-09 
+          KF    0            
+          AF    1            
+          CN    2.42         
+           D     .87         
+
+
+**** 11/30/26 18:19:39 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Input_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Input_TD.sim 
+
+
+ ****     Junction FET MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               X_U1A.JX        
+               PJF             
+         VTO   -1            
+        BETA  100.500000E-06 
+          IS   15.000000E-12 
+
+
+ERROR(ORPSIM-15413): Transient Stop time 2.003 s is less than Print Start time 20 s.
+
+
+ABORTING SIMULATION
+**** 11/30/26 18:19:39 ***** PSpice 25.1.0 (25 March 2026) **** ID# 0 ********
+
+ ** Profile: "SCHEMATIC1-Input_TD"  [ c:\users\keckert\documents\tremolo_circuit\tremolo_circuit-PSpiceFiles\SCHEMATIC1\Input_TD.sim 
+
+
+ ****     JOB STATISTICS SUMMARY
+
+
+******************************************************************************
+
+
+
+Node counts:
+  Top level (NUNODS)                =           9
+  External (NCNODS)                 =          22
+  Total (NUMNOD)                    =          25
+
+Total device count (NUMEL)          =          38
+  Capacitors (C)                    =           3
+  Diodes (D)                        =           5
+  VCVS (E)                          =           1
+  CCCS (F)                          =           1
+  VCCS (G)                          =           2
+  CCVS (H)                          =           1
+  Current Sources (I)               =           1
+  JFETs (J)                         =           2
+  BJTs (Q)                          =           1
+  Resistors (R)                     =          12
+  Voltage Sources (V)               =           9
+
+Number of subcircuits (X)           =           1
+
+Matrix statistics:
+  Matrix size (NSTOP)               =          36
+  Initial no. elements (NTTAR)      =         127
+  No. elements w/ fillin (NTTBR)    =         127
+  No. fillins (IFILL)               =           0
+  No. overflows (NTTOV)             =           0
+  No. LU operations (IOPS)          =           0
+  Percent sparsity (PERSPA)         =      90.201
+
+Analysis statistics:
+  No. total time points (NUMTTP)    =           0
+  No. rejected time points (NUMRTP) =           0
+  No. iterations (NUMNIT)           =           0
+
+Load Threads                        =           1
+
+Runtime statistics:                       Seconds      Iterations
+  Matrix load                       =        0.00
+  Matrix solution                   =        0.00               1
+  Readin                            =        0.00
+  General setup                     =        0.00
+  CMI setup                     =        0.00
+  Setup                             =        0.00
+  DC sweep                          =        0.00               0
+  Bias point                        =        0.00               0
+  AC and noise                      =        0.00               0
+  Total transient analysis          =        0.00
+  Output                            =        0.00
+  Overhead                          =         .20
+  Total job time (using Solver 1)   =         .27
+
