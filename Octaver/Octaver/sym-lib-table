@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "3PDT") (type "KiCad") (uri "${KIPRJMOD}/Parts/3PDT") (options "") (descr ""))
+)
